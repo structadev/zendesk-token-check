@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "zendesk-token-check report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tool", "version", "api_token_deadline", "scanned_files", "summary", "findings"],
+  "properties": {
+    "tool": { "const": "zendesk-token-check" },
+    "version": { "type": "string" },
+    "api_token_deadline": { "type": "string", "format": "date" },
+    "scanned_files": { "type": "integer", "minimum": 0 },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "hardcoded_secrets", "by_confidence", "by_rule"],
+      "properties": {
+        "total": { "type": "integer", "minimum": 0 },
+        "hardcoded_secrets": { "type": "integer", "minimum": 0 },
+        "by_confidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["high", "medium", "low"],
+          "properties": {
+            "high": { "type": "integer" }, "medium": { "type": "integer" }, "low": { "type": "integer" }
+          }
+        },
+        "by_rule": { "type": "object", "additionalProperties": { "type": "integer" } }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rule", "title", "confidence", "file", "line", "cell", "snippet",
+                     "hardcoded_secret", "note", "deadline", "fix", "docs"],
+        "properties": {
+          "rule": { "type": "string", "pattern": "^ZD[0-9]{3}$" },
+          "title": { "type": "string" },
+          "confidence": { "enum": ["high", "medium", "low"] },
+          "file": { "type": "string" },
+          "line": { "type": "integer", "minimum": 1 },
+          "cell": { "type": ["integer", "null"], "description": "Notebook code cell number, else null" },
+          "snippet": { "type": "string", "description": "Source line with secrets and emails masked" },
+          "hardcoded_secret": { "type": "boolean" },
+          "note": { "type": ["string", "null"] },
+          "deadline": { "type": "string", "format": "date" },
+          "fix": { "type": "string" },
+          "docs": { "type": "string", "format": "uri" }
+        }
+      }
+    }
+  }
+}

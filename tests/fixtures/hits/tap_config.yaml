@@ -1,0 +1,5 @@
+# api_token: comment
+zendesk:
+  subdomain: acme
+  email: ops@example.com
+  api_token: "9hT2kLmN4pQrS6vWxY8zAbC1dEfG3iJ5oUu7BbXx"

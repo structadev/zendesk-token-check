@@ -1,0 +1,11 @@
+{
+  "webhook": {
+    "name": "Call back into Zendesk",
+    "endpoint": "https://acme.zendesk.com/api/v2/tickets/update_many.json",
+    "authentication": {
+      "type": "basic_auth",
+      "data": { "username": "bot@example.com/token", "password": "Fz3kQ9xT7bLm2Wc8Rj5Hd1Vn6Yp4Sa0GeUiOqZtX" },
+      "add_position": "header"
+    }
+  }
+}
